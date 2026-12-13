@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "**/commonMain/**/*.kt"
+      instructions: |
+        안드와 iOS가 같이 쓰는 코드입니다. android.*, java.* 같은 플랫폼 전용 API를 쓰고 있으면 지적해주세요.
+        플랫폼마다 달라야 하는 구현은 expect/actual이나 인터페이스로 androidMain, iosMain에 두는 구조입니다.
+    - path: "**/presentation/**/*.kt"
+      instructions: |
+        화면은 Contract, ViewModel, Screen 구조입니다. 상태는 ViewModel이 들고 Screen은 상태를 받아 그리기만 하는지 봐주세요.
+        여러 화면에서 쓰는 컴포넌트가 기능 패키지 안에 있으면 designsystem으로 옮기자고 알려주세요.
+    - path: "**/*.kt"
+      instructions: |
+        DI는 Metro를 씁니다. 리뷰는 버그, 크래시 가능성, 플랫폼 차이로 깨질 부분 위주로 해주세요.
