@@ -1,0 +1,48 @@
+name: PR 자동 설정
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  setup:
+    # 포크 PR은 토큰이 읽기 전용이라 제외
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: 작성자 지정, 라벨 추가
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const author = pr.user.login;
+            const prefix = pr.head.ref.split('/')[0].toLowerCase();
+
+            const typeLabels = {
+              init: 'Init 🎉',
+              feat: 'Feat ✨',
+              fix: 'Fix 🐛',
+              refactor: 'Refactor ♻️',
+              chore: 'Chore 🔧',
+              docs: 'Docs 📝',
+              add: 'Add ➕',
+            };
+            // 새 팀원은 GitHub 아이디와 담당자 라벨을 여기에 추가
+            const memberLabels = {
+              seungjunGong: '😋 승준',
+              chanmi1125: '🐱 찬미',
+              shinhanseo: '🐥 한서',
+              cowkite12: '🦉 소연',
+            };
+
+            const issue = { owner: context.repo.owner, repo: context.repo.repo, issue_number: pr.number };
+            await github.rest.issues.addAssignees({ ...issue, assignees: [author] });
+
+            const labels = [typeLabels[prefix], memberLabels[author]].filter(Boolean);
+            if (labels.length > 0) {
+              await github.rest.issues.addLabels({ ...issue, labels });
+            }
