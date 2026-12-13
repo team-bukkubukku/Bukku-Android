@@ -6,9 +6,8 @@ labels: ""
 assignees: ""
 ---
 
-## 📸 Screenshot
-<!-- 관련 화면 사진을 첨부해주세요 -->
-
-
-## 📌 Description
+## 📌 What is this issue?
 -
+
+## 🏃‍♀️ Progress
+- [ ] 
