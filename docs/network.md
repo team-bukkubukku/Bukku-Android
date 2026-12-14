@@ -4,6 +4,7 @@
 | --- | --- |
 | Swagger | Server URL + `swagger-ui/index.html`, JSON at `v3/api-docs` |
 | Response wrapper | `core/network/BaseResponse.kt` (`status`, `code`, `message`, `data`) |
+| Cursor list `data` | `data/dto/response/CursorResponseDto.kt` (`items`, `nextCursor`, `hasMore`) |
 | HttpClient | `core/network/HttpClientFactory.kt`. JSON, timeout, logging are set here. Logs only in debug builds |
 | Ktorfit | `di/NetworkProviders.kt` builds `Ktorfit` with `BuildKonfig.BASE_URL`. `di/ApiProviders.kt` creates each `XxxApi` |
 | DI | Annotations on each class. Rules in [index](index.md#di-metro) |
@@ -142,7 +143,7 @@ fun getXxx(id: Long) {
 
         suspendRunCatching { xxxRepository.getXxx(id) }
             .onSuccess { xxx ->
-                _uiState.update { it.copy(isLoading = false, item = xxx.toUiModel()) }
+                _uiState.update { it.copy(isLoading = false, isLoadFailed = false, item = xxx.toUiModel()) }
             }
             .onFailure {
                 _uiState.update { it.copy(isLoading = false, isLoadFailed = true) }
@@ -196,7 +197,7 @@ class XxxViewModel(application: Application) : AndroidViewModel(application) {
 
 ## Cursor Paging
 
-Not ported yet. The rules below are from the Sopkathon Android app (`ServiceModule.apiService` is now `XxxApi` through a repository). Update this section when porting `LoadMoreEffect`.
+`LoadMoreEffect` is not ported yet. The rules below are from the Sopkathon Android app (`ServiceModule.apiService` is now `XxxApi` through a repository). Update this section when porting it.
 
 List APIs page with a cursor. Send `cursor` (`null` for the first page) and `limit`. The response `data` is `CursorResponseDto<T>`: `items`, `nextCursor`, `hasMore`. The last page has `nextCursor = null` and `hasMore = false`.
 
@@ -209,14 +210,14 @@ List APIs page with a cursor. Send `cursor` (`null` for the first page) and `lim
 | Step | File | Add |
 | --- | --- | --- |
 | 1 | `data/dto/response/XxxResponseDto.kt` | One element of `items` |
-| 2 | `data/service/ApiService.kt` | `cursor`, `limit` queries, returning `BaseResponse<CursorResponseDto<XxxResponseDto>>` |
+| 2 | `data/api/XxxApi.kt` | `cursor`, `limit` queries, returning `BaseResponse<CursorResponseDto<XxxResponseDto>>` |
 | 3 | `XxxContract.kt` | `items`, `nextCursor`, `hasMore`, `isLoading` in UiState |
 | 4 | `XxxViewModel.kt` | `getXxxList(isRefresh)` (search: [Search](#search)) |
 | 5 | `XxxScreen.kt` | `LoadMoreEffect` on the state of the `LazyColumn` or `LazyVerticalGrid` |
 
 ```kotlin
-// ApiService
-@GET("/api/v1/xxx")
+// XxxApi
+@GET("api/v1/xxx")
 suspend fun getXxxList(
     @Query("cursor") cursor: String?, // null이면 쿼리에서 빠짐
     @Query("limit") limit: Int,

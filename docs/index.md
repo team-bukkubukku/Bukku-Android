@@ -70,7 +70,7 @@ Metro checks bindings at compile time, so a missing binding fails the build inst
 | Bind an implementation to its interface | `@ContributesBinding(AppScope::class)` on the implementation |
 | ViewModel | `@Inject @ViewModelKey @ContributesIntoMap(AppScope::class)`, get it with `metroViewModel()` |
 | Object you cannot annotate (library type) | `@Provides` function in a `@BindingContainer @ContributesTo(AppScope::class) object` in `di/` (see `NetworkProviders`) |
-| Different per platform | `@Provides` in `AndroidAppGraph` (`androidMain`) and `IosAppGraph` (`iosMain`). For Android `Context`, add `@Provides application: Application` to `AndroidAppGraph.Factory.create` |
+| Different per platform | `@Provides` in `AndroidAppGraph` (`androidMain`) and `IosAppGraph` (`iosMain`). For Android `Context`, add `@Provides context: Context` to `AndroidAppGraph.Factory.create` and pass `applicationContext`. Metro matches the exact type, so an `Application` parameter does not provide `Context` |
 | Debug-only behavior | Inject `AppEnvironment` and check `isDebug` |
 
 `AppGraph` in `commonMain` has no annotation. The `@DependencyGraph` is only in the platform graphs, because a graph in `commonMain` cannot see platform bindings.
