@@ -49,6 +49,7 @@ kotlin {
         androidResources {
             enable = true
         }
+        withHostTest {}
     }
 
     listOf(
@@ -88,6 +89,9 @@ kotlin {
                 implementation(libs.coil.compose)
                 implementation(libs.coil.network.ktor)
             }
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
         }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)
