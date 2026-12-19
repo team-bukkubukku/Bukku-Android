@@ -1,13 +1,20 @@
 package com.bukkubukku.core.designsystem.theme
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.bukkubukku.resources.Res
@@ -181,5 +188,48 @@ internal fun rememberBukkuTypography(): BukkuTypography {
                 letterSpacing = (-0.03).em,
             ),
         )
+    }
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun BukkuTypographyPreview() {
+    BukkuTheme {
+        val typography = BukkuTheme.typography
+        val samples = listOf(
+            Triple("titleHero", typography.titleHero, "Bukku Bukku"),
+            Triple("titlePage", typography.titlePage, "내 파티"),
+            Triple("titleSection", typography.titleSection, "친구의 드레스룸"),
+            Triple("titleSmall", typography.titleSmall, "받은 코디"),
+            Triple("titleWindow", typography.titleWindow, "my_closet.exe"),
+            Triple("textBodyStrong", typography.textBodyStrong, "카카오톡으로 초대하기"),
+            Triple("textBody", typography.textBody, "친구가 골라준 오늘 코디~"),
+            Triple("textLabelStrong", typography.textLabelStrong, "진행 중 2"),
+            Triple("textLabel", typography.textLabel, "(필수) 서비스 이용약관"),
+            Triple("textCaption", typography.textCaption, "코디 도착 소식만 보내용"),
+            Triple("numberTag", typography.numberTag, "No.04"),
+            Triple("numberDisplay", typography.numberDisplay, "D-13"),
+            Triple("textEnSmall", typography.textEnSmall, "bukku://dressroom"),
+            Triple("textHeading", typography.textHeading, "+ ✕"),
+        )
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            samples.forEach { (name, style, text) ->
+                Column {
+                    Text(
+                        text = name,
+                        style = typography.textCaption,
+                        color = BukkuTheme.colors.textSecondary,
+                    )
+                    Text(
+                        text = text,
+                        style = style,
+                        color = BukkuTheme.colors.textPrimary,
+                    )
+                }
+            }
+        }
     }
 }

@@ -1,8 +1,25 @@
 package com.bukkubukku.core.designsystem.theme
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 
 @Immutable
 data class BukkuColors(
@@ -87,3 +104,92 @@ val defaultBukkuColors = BukkuColors(
         1f to Color(0xFFE8F1F8),
     ),
 )
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun BukkuColorsPreview() {
+    BukkuTheme {
+        val colors = BukkuTheme.colors
+        val swatches = listOf(
+            "bgDesktop" to colors.bgDesktop,
+            "bgWindow" to colors.bgWindow,
+            "bgSunken" to colors.bgSunken,
+            "bgChrome" to colors.bgChrome,
+            "lineOutline" to colors.lineOutline,
+            "lineSoft" to colors.lineSoft,
+            "lineHilite" to colors.lineHilite,
+            "textPrimary" to colors.textPrimary,
+            "textSecondary" to colors.textSecondary,
+            "textInverse" to colors.textInverse,
+            "titleText" to colors.titleText,
+            "brandBlue" to colors.brandBlue,
+            "brandBlueSoft" to colors.brandBlueSoft,
+            "brandPink" to colors.brandPink,
+            "brandPinkSoft" to colors.brandPinkSoft,
+            "brandYellow" to colors.brandYellow,
+            "brandYellowSoft" to colors.brandYellowSoft,
+            "brandGreen" to colors.brandGreen,
+            "brandGreenSoft" to colors.brandGreenSoft,
+            "stateDanger" to colors.stateDanger,
+            "windowTitle" to colors.windowTitle,
+            "windowTitleInactive" to colors.windowTitleInactive,
+            "stageFloor" to colors.stageFloor,
+            "stageWall" to colors.stageWall,
+            "stageCheck" to colors.stageCheck,
+        )
+        val gradients = listOf(
+            "gradientPrimary" to colors.gradientPrimary,
+            "gradientGlass" to colors.gradientGlass,
+            "gradientDanger" to colors.gradientDanger,
+            "gradientScreen" to colors.gradientScreen,
+            "gradientScreenDressUp" to colors.gradientScreenDressUp,
+        )
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            swatches.forEach { (name, color) ->
+                ColorSwatch(
+                    name = name,
+                    brush = SolidColor(color),
+                    hex = "#" + (color.toArgb() and 0xFFFFFF).toString(16).padStart(6, '0').uppercase(),
+                )
+            }
+            gradients.forEach { (name, brush) ->
+                ColorSwatch(name = name, brush = brush)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ColorSwatch(
+    name: String,
+    brush: Brush,
+    hex: String? = null,
+) {
+    val shape = RoundedCornerShape(4.dp)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(width = 64.dp, height = 32.dp)
+                .background(brush, shape)
+                .border(1.dp, BukkuTheme.colors.lineSoft, shape),
+        )
+        Text(
+            text = name,
+            style = BukkuTheme.typography.textLabel,
+            color = BukkuTheme.colors.textPrimary,
+        )
+        if (hex != null) {
+            Text(
+                text = hex,
+                style = BukkuTheme.typography.textCaption,
+                color = BukkuTheme.colors.textSecondary,
+            )
+        }
+    }
+}
