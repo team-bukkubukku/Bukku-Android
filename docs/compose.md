@@ -40,12 +40,18 @@ fun PostCard(
 
 | Value | Use |
 | --- | --- |
-| Color | `BukkuTheme.colors.xxx` |
+| Color, gradient | `BukkuTheme.colors.xxx` |
+| Shadow | `BukkuTheme.shadows.xxx` |
 | Text style | `BukkuTheme.typography.xxx` |
 | Figma decimal size | Round to the nearest multiple of 4 (`13.5dp` → `12.dp`) |
 
-- `BukkuTheme` lives in `core/designsystem/theme/`. Colors and text styles are still the Sopkathon ones until the new design system is shared.
+- `BukkuTheme` lives in `core/designsystem/theme/`. Token names are the Figma names in lowerCamelCase (`bg_desktop` → `bgDesktop`).
 - No `Color(0xFF...)` or raw `TextStyle(...)` in screens. Add it to the theme first.
+- Screen background: `gradientScreen` is behind every screen. Dress-up screens use `gradientScreenDressUp`.
+- Fonts: titles Galmuri11, body Roboto. Korean body text uses the system font.
+- Letter spacing `-3%` is `(-0.03).em`. Line height `150%` is `1.5.em`, `20px` is `20.sp`.
+- Galmuri11 styles pass `fontLineGapEm` so the iOS line height matches.
+- Button: `dropShadow`, then `background`, then `innerShadow`.
 
 ## Common
 
