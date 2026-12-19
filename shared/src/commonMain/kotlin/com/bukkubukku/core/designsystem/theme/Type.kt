@@ -36,17 +36,26 @@ data class BukkuTypography(
     val textHeading: TextStyle,
 )
 
+private const val GALMURI11_LINE_GAP_EM = 200f / 1200f
+
+internal expect fun platformLineHeight(
+    lineHeight: TextUnit,
+    fontSize: TextUnit,
+    fontLineGapEm: Float,
+): TextUnit
+
 private fun bukkuTextStyle(
     fontFamily: FontFamily,
     fontWeight: FontWeight,
     fontSize: TextUnit,
     lineHeight: TextUnit,
     letterSpacing: TextUnit,
+    fontLineGapEm: Float = 0f,
 ): TextStyle = TextStyle(
     fontFamily = fontFamily,
     fontWeight = fontWeight,
     fontSize = fontSize,
-    lineHeight = lineHeight,
+    lineHeight = platformLineHeight(lineHeight, fontSize, fontLineGapEm),
     letterSpacing = letterSpacing,
     lineHeightStyle = LineHeightStyle(
         alignment = LineHeightStyle.Alignment.Center,
@@ -74,6 +83,7 @@ internal fun rememberBukkuTypography(): BukkuTypography {
                 fontSize = 36.sp,
                 lineHeight = 46.sp,
                 letterSpacing = 0.em,
+                fontLineGapEm = GALMURI11_LINE_GAP_EM,
             ),
             titlePage = bukkuTextStyle(
                 fontFamily = galmuri11,
@@ -81,6 +91,7 @@ internal fun rememberBukkuTypography(): BukkuTypography {
                 fontSize = 24.sp,
                 lineHeight = 34.sp,
                 letterSpacing = 0.em,
+                fontLineGapEm = GALMURI11_LINE_GAP_EM,
             ),
             titleSection = bukkuTextStyle(
                 fontFamily = galmuri11,
@@ -88,6 +99,7 @@ internal fun rememberBukkuTypography(): BukkuTypography {
                 fontSize = 20.sp,
                 lineHeight = 1.4.em,
                 letterSpacing = 0.em,
+                fontLineGapEm = GALMURI11_LINE_GAP_EM,
             ),
             titleSmall = bukkuTextStyle(
                 fontFamily = galmuri11,
@@ -95,6 +107,7 @@ internal fun rememberBukkuTypography(): BukkuTypography {
                 fontSize = 16.sp,
                 lineHeight = 1.5.em,
                 letterSpacing = 0.em,
+                fontLineGapEm = GALMURI11_LINE_GAP_EM,
             ),
             titleWindow = bukkuTextStyle(
                 fontFamily = galmuri11,
@@ -102,6 +115,7 @@ internal fun rememberBukkuTypography(): BukkuTypography {
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 letterSpacing = 0.em,
+                fontLineGapEm = GALMURI11_LINE_GAP_EM,
             ),
             textBodyStrong = bukkuTextStyle(
                 fontFamily = roboto,
