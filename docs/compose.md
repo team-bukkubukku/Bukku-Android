@@ -12,7 +12,8 @@
 | Screen folder | lowercase | `feed`, `postdetail` |
 | UI model | `XxxUiModel` | `PostUiModel` |
 | Navigation | `navigateToXxx()` | `navigateToHome()` |
-| Drawable | Name from the designer | |
+| Icon | `ic_<icon>_<dp>`. `ic_<page>_<icon>_<dp>` if only one page uses it | `ic_chevron_right_24`, `ic_party_copy_22` |
+| Image | `img_<name>`. Name from Figma | `img_chibi_body_basic` |
 | String resource | lower_snake_case | `tab_party_list` |
 
 ## Parameters
@@ -81,7 +82,8 @@ Files go in `shared/src/commonMain/composeResources/`. Access them through `Res`
 | Kind | Folder | Use |
 | --- | --- | --- |
 | String | `values/strings.xml` | `stringResource(Res.string.xxx)` |
-| Image | `drawable/` | `painterResource(Res.drawable.xxx)` |
+| Icon | `drawable/*.xml` | Vector XML. `painterResource(Res.drawable.xxx)`. `vectorResource()` only where an `ImageVector` is required. One file per shape: other sizes use the same file. Check the icon color in Figma and set it with `Icon(painter, contentDescription, tint = ...)`. Multi-color icons (`ic_login_google_18`, `ic_dressup_plus_40`, `ic_profilecreate_step_done_20`, `ic_setting_warning_40`) use `Image`, not `tint` |
+| Bitmap | `drawable/*.webp` | `painterResource(Res.drawable.xxx)` with `Modifier.size()`. Without a size it is drawn at its pixel size (`ic_xp_home_32.webp` is 128 px for 32 dp) |
 | Font | `font/` | `Font(Res.font.xxx)` (only inside a Composable, see `Type.kt`) |
 
 ## Preview
