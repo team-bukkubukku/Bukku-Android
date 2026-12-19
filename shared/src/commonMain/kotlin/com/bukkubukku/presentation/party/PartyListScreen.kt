@@ -19,7 +19,7 @@ fun PartyListRoute(
     ) {
         Text(
             text = "파티 목록",
-            style = BukkuTheme.typography.screenTitle,
+            style = BukkuTheme.typography.titlePage,
             color = BukkuTheme.colors.textPrimary,
         )
     }

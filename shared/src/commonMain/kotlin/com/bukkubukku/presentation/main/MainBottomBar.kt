@@ -50,7 +50,7 @@ fun MainBottomBar(
                 ) {
                     Text(
                         text = stringResource(tab.label),
-                        style = if (isSelected) BukkuTheme.typography.tab else BukkuTheme.typography.bodySmall,
+                        style = if (isSelected) BukkuTheme.typography.textLabelStrong else BukkuTheme.typography.textCaption,
                         color = if (isSelected) BukkuTheme.colors.textPrimary else BukkuTheme.colors.textSecondary,
                         maxLines = 1,
                     )
