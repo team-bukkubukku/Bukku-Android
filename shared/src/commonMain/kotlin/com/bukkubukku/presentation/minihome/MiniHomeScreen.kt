@@ -20,7 +20,7 @@ fun MiniHomeRoute(
         Text(
             text = "내 미니홈피",
             style = BukkuTheme.typography.screenTitle,
-            color = BukkuTheme.colors.coolGray950,
+            color = BukkuTheme.colors.textPrimary,
         )
     }
 }

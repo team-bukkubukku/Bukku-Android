@@ -34,8 +34,8 @@ fun BukkuTheme(
     ) {
         MaterialTheme(
             colorScheme = lightColorScheme(
-                background = defaultBukkuColors.white,
-                surface = defaultBukkuColors.white,
+                background = defaultBukkuColors.bgWindow,
+                surface = defaultBukkuColors.bgWindow,
             ),
             content = content,
         )
