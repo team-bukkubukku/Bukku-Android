@@ -11,7 +11,7 @@ import com.bukkubukku.presentation.main.navigation.Route
 import com.bukkubukku.presentation.minihome.MiniHomeRoute
 import kotlinx.serialization.Serializable
 
-// C03 내 미니홈피 (하단 탭)
+// C06 내 드레스룸 (하단 탭)
 @Serializable
 data object MyMiniHome : Route
 

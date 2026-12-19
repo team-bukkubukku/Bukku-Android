@@ -11,7 +11,7 @@ import com.bukkubukku.presentation.main.navigation.Route
 import com.bukkubukku.presentation.party.PartyListRoute
 import kotlinx.serialization.Serializable
 
-// B01 내 파티 (하단 탭)
+// J01 내 파티 목록 (하단 탭)
 @Serializable
 data object PartyList : Route
 
