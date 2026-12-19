@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 
 private val LocalBukkuColors = staticCompositionLocalOf { defaultBukkuColors }
 private val LocalBukkuShadows = staticCompositionLocalOf { defaultBukkuShadows }
@@ -41,7 +42,7 @@ fun BukkuTheme(
     ) {
         MaterialTheme(
             colorScheme = lightColorScheme(
-                background = defaultBukkuColors.bgWindow,
+                background = Color.Transparent,
                 surface = defaultBukkuColors.bgWindow,
             ),
             content = content,

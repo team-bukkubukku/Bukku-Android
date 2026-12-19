@@ -34,6 +34,8 @@ data class BukkuColors(
     val gradientPrimary: Brush,
     val gradientGlass: Brush,
     val gradientDanger: Brush,
+    val gradientScreen: Brush,
+    val gradientScreenDressUp: Brush,
 )
 
 val defaultBukkuColors = BukkuColors(
@@ -75,5 +77,13 @@ val defaultBukkuColors = BukkuColors(
         0f to Color(0xFFFFD1E0),
         0.5f to Color(0xFFF58CAD),
         1f to Color(0xFFE05C85),
+    ),
+    gradientScreen = Brush.verticalGradient(
+        0f to Color(0xFFFFFFFF),
+        1f to Color(0xFFE8F1F8),
+    ),
+    gradientScreenDressUp = Brush.verticalGradient(
+        0f to Color(0xFFFAFCFE),
+        1f to Color(0xFFE8F1F8),
     ),
 )
