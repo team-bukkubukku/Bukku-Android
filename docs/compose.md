@@ -61,7 +61,7 @@ fun PostCard(
 | Image from URL | Coil `AsyncImage(model = url, contentDescription = null)` |
 | Status / navigation bar padding | Already applied: `MainNavHost` passes Scaffold `paddingValues` (with the bottom bar height). Don't add `statusBarsPadding()`, `navigationBarsPadding()`, `systemBarsPadding()` in screens or in `ModalBottomSheet` content (the sheet pads its content) |
 | System bar icon color | Android: set once in `MainActivity` `enableEdgeToEdge()` (dark icons, transparent bars). Don't change it in screens |
-| Screen background other than white | In `xxxNavGraph()`, `Modifier.background(color).padding(paddingValues)` so the color fills behind the system bars |
+| Screen background other than `gradientScreen` | In `xxxNavGraph()`, `Modifier.background(color).padding(paddingValues)` so the color fills behind the system bars |
 
 ### Not ported yet
 
